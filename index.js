@@ -1,31 +1,14 @@
 import React from 'react';
-import { AppRegistry, View } from 'react-native';
-import Animated, { useSharedValue } from 'react-native-reanimated'
+import { AppRegistry, View, Text } from 'react-native';
+
+let count = 0;
 
 const App = () => {
-  const width = useSharedValue(100);
+  console.log('render App...................' + ++count)
+  throw new Error("Test Error: count=" + count);
   return (
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-      <Animated.View
-        style={{
-          position: 'absolute',
-          width: 100,
-          height: 100,
-          opacity: 0.5,
-          backgroundColor: 'blue',
-        }}
-      />
-      <Animated.View
-        style={{
-          position: 'absolute',
-          width,
-          height: 100,
-          opacity: 0.5,
-          backgroundColor: 'red',
-          transform: [{ rotate: '45deg' }],
-          transformOrigin: ['50%', '50%', 0],
-        }}
-      />
+      <Text>React Native Project 77</Text>
     </View>
   )
 };
